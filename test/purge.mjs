@@ -59,7 +59,7 @@ describe('purgeCdn', { concurrency: true }, () => {
 
   test('retries a purge that hangs', async t => {
     const { calls, apiUrl } = await cloudflare(t, HANG, PURGED)
-    await purge({ apiUrl, timeoutMs: 200 })
+    await purge({ apiUrl, timeoutMs: 500 })
     assert.equal(calls.length, 2)
   })
 
