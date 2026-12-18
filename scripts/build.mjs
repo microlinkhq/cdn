@@ -7,7 +7,6 @@ import prettier from 'prettier'
 import path from 'path'
 
 const IGNORE_FILES = ['.DS_Store', 'data', 'index.html']
-const URLS = []
 
 const formatNumber = n => Number(n).toLocaleString('en-US')
 
@@ -99,7 +98,6 @@ const generateTreeView = (directoryPath, baseUrl, prefix = '', level = 0) => {
     const isLastItem = index === items.length - 1
 
     const { href } = new URL(getRelativeUrl(baseUrl, itemPath), baseUrl)
-    URLS.push(href)
 
     html += `<li>${prefix}${isLastItem ? '└' : '├'}─`
 
@@ -338,10 +336,7 @@ const generateHTML = async (directoryPath, baseUrl) => {
 
 generateHTML(rootPath, baseUrl)
   .then(html => {
-    return Promise.all([
-      writeFile('dist/index.html', html),
-      writeFile('urls.json', JSON.stringify(URLS, null, 2))
-    ])
+    return writeFile('dist/index.html', html)
   })
   .then(() => {
     console.log('dist/index.html generated successfully ✨')
