@@ -13,6 +13,16 @@
         "Cache-Control": "public, max-age=86400"
       },
       "continue": true
+    },
+    {
+      "handle": "error"
+    },
+    {
+      "status": 404,
+      "src": "/(.*)",
+      "headers": {
+        "Cache-Control": "no-store, must-revalidate"
+      }
     }
   ]
 }
