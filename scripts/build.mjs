@@ -335,9 +335,7 @@ const generateHTML = async (directoryPath, baseUrl) => {
 }
 
 generateHTML(rootPath, baseUrl)
-  .then(html => {
-    return writeFile('dist/index.html', html)
-  })
+  .then(html => writeFile('dist/index.html', html))
   .then(() => {
     console.log('dist/index.html generated successfully ✨')
     process.exit()
